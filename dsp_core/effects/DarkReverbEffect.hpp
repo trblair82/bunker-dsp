@@ -280,6 +280,8 @@ private:
     std::array<int32_t, kTankCount> lpf_state_{};
     std::array<int32_t, kTankCount> hpf_state_{};
     std::array<DcBlockerQ15, kTankCount> tank_dc_{};
+    DcBlockerQ15 out_dc_l_{};
+    DcBlockerQ15 out_dc_r_{};
 
     uint32_t mod_phase_a_ = 0;
     uint32_t mod_phase_b_ = 0x40000000U;
