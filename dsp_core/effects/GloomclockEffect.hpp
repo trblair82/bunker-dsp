@@ -348,9 +348,12 @@ public:
         }
 #endif
         const size_t half = total / 2;
-        ch_l_.Init(sample_rate, buf, half, 0);
-        ch_r_.Init(sample_rate, buf ? (buf + half) : nullptr, total - half, 45);
+        const size_t len_l = half;
+        const size_t len_r = std::min(total - half, (half * 95U) / 100U);
+        ch_l_.Init(sample_rate, buf, len_l, 0);
+        ch_r_.Init(sample_rate, buf ? (buf + half) : nullptr, len_r, 45);
         deep_params_ = {22000, 34000, 38000, 0};
+        Update(last_controls_);
     }
 
     void InitStereo(uint32_t sample_rate, int16_t *buf_l, size_t len_l, int16_t *buf_r, size_t len_r)
@@ -358,6 +361,13 @@ public:
         ch_l_.Init(sample_rate, buf_l, len_l, 0);
         ch_r_.Init(sample_rate, buf_r, len_r, 45);
         deep_params_ = {22000, 34000, 38000, 0};
+        Update(last_controls_);
+    }
+
+    void SetDeepParam(uint8_t index, uint16_t value_u16) override
+    {
+        Effect::SetDeepParam(index, value_u16);
+        Update(last_controls_);
     }
 
     void Reset() override
@@ -368,6 +378,7 @@ public:
 
     void Update(const EffectControls &c) override
     {
+        last_controls_ = c;
         dry_wet_q15_ = static_cast<int32_t>((static_cast<uint32_t>(c.param_c) * c.dry_wet) >> 17);
         const uint8_t pitch_mode = static_cast<uint8_t>((static_cast<uint32_t>(deep_params_[3]) * 4U) >> 16);
         ch_l_.Update(c.param_a, c.param_b, deep_params_[0], deep_params_[1], deep_params_[2], pitch_mode);
@@ -406,6 +417,7 @@ public:
 private:
     GloomclockChannel ch_l_;
     GloomclockChannel ch_r_;
+    EffectControls last_controls_{};
     int32_t dry_wet_q15_ = 16384;
 #if !defined(PICO_RP2040) && !defined(PICO_RP2350)
     std::vector<int16_t> owned_buffer_;

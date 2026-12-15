@@ -54,6 +54,13 @@ public:
     virtual int32_t ProcessMono(int32_t input) = 0;
     virtual void ProcessStereo(int32_t &left, int32_t &right)
     {
+        if (!GetTraits().supports_stereo)
+        {
+            const int32_t out = ProcessMono((left + right) >> 1);
+            left = out;
+            right = out;
+            return;
+        }
         left = ProcessMono(left);
         right = ProcessMono(right);
     }
