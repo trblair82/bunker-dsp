@@ -63,6 +63,9 @@ public:
         pd_decay_q15_ = 32550 + MulQ15(dec_sq, 210);
     }
 
+#if defined(PICO_RP2040) || defined(PICO_RP2350)
+    __attribute__((section(".fastcode.phase_dist"))) __attribute__((noinline))
+#endif
     int32_t Process() override
     {
         phase_ += phase_inc_;

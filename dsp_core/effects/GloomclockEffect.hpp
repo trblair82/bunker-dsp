@@ -141,6 +141,9 @@ public:
 
     inline int32_t LastFeedback() const { return last_fb_out_; }
 
+#if defined(PICO_RP2040) || defined(PICO_RP2350)
+    __attribute__((section(".fastcode.gloomclock"))) __attribute__((noinline))
+#endif
     int32_t Process(int32_t input, int32_t cross_fb_in = 0)
     {
         // Slow dying-quartz clock sag LFO (~0.32 Hz triangle)
@@ -381,6 +384,9 @@ public:
         return ClampQ15(MulQ15(wet, dry_wet_q15_) + MulQ15(input, dry));
     }
 
+#if defined(PICO_RP2040) || defined(PICO_RP2350)
+    __attribute__((section(".fastcode.gloomclock"))) __attribute__((noinline))
+#endif
     void ProcessStereo(int32_t &left, int32_t &right) override
     {
         // Inverted-polarity stereo cross-feedback (L <- -fb_R, R <- +fb_L) for wide, hollow gloom
