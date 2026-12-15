@@ -348,10 +348,8 @@ public:
         }
 #endif
         const size_t half = total / 2;
-        const size_t len_l = half;
-        const size_t len_r = std::min(total - half, (half * 95U) / 100U);
-        ch_l_.Init(sample_rate, buf, len_l, 0);
-        ch_r_.Init(sample_rate, buf ? (buf + half) : nullptr, len_r, 45);
+        ch_l_.Init(sample_rate, buf, half, 0);
+        ch_r_.Init(sample_rate, buf ? (buf + half) : nullptr, total - half, 45);
         deep_params_ = {22000, 34000, 38000, 0};
     }
 
