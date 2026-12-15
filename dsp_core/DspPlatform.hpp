@@ -75,7 +75,7 @@ inline int32_t AsymmetricClipQ15(int32_t x)
         return SoftClipUnityQ15(x);
     }
     const int32_t x_scaled = (x * 5) >> 2;
-    return (SoftClipUnityQ15(x_scaled) * 13107) >> 14;
+    return (SoftClipUnityQ15(x_scaled) * 4) / 5;
 }
 
 /**
@@ -94,8 +94,7 @@ struct DcBlockerQ15
 
     inline int32_t Process(int32_t x)
     {
-        const int32_t leak = (y1 >= 0) ? (y1 >> 10) : -((-y1) >> 10);
-        const int32_t y = ClampQ15(x - x1 + y1 - leak);
+        const int32_t y = ClampQ15(x - x1 + y1 - (y1 >> 10));
         x1 = x;
         y1 = y;
         return y;
