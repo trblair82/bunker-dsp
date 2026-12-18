@@ -52,7 +52,12 @@ public:
 
     Filter *Active()
     {
-        switch (active_model_)
+        return Get(active_model_);
+    }
+
+    Filter *Get(FilterModel model)
+    {
+        switch (model)
         {
         case FilterModel::SVF:
             return &svf_;
