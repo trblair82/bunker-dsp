@@ -3,7 +3,7 @@
 
 #include "../Filter.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
@@ -128,4 +128,4 @@ private:
     DcBlockerQ15 fb_dc_[2]{};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

@@ -11,7 +11,7 @@
 #endif
 #include "../Effect.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
@@ -300,4 +300,4 @@ private:
 #endif
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

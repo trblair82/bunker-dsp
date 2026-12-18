@@ -7,7 +7,7 @@
 #include "DspPlatform.hpp"
 #include "Effect.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 struct SynthControls
@@ -118,4 +118,4 @@ protected:
     std::array<uint16_t, kMaxDeepParams> deep_params_{0, 0, 0, 0, 0, 0, 0, 0};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

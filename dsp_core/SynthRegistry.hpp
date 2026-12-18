@@ -14,11 +14,11 @@
 #include "engines/SupersawChordEngine.hpp"
 #include "engines/WestCoastFoldEngine.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
- * @brief Central zero-heap registry of the 9 active Citadel synth engines.
+ * @brief Central zero-heap registry of the 9 active Bunker synth engines.
  * Indices 8..10 are reserved/null so GranularCloudEngine remains at slot 11.
  */
 class SynthRegistry
@@ -80,4 +80,4 @@ private:
     std::array<SynthEngine *, kEngineCount> all_;
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

@@ -5,7 +5,7 @@
 #include <cstdint>
 #include "DspPlatform.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 enum class KnobBehavior : uint8_t
@@ -120,4 +120,4 @@ protected:
     KnobBehavior knob_behavior_ = KnobBehavior::DJ_BIPOLAR;
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

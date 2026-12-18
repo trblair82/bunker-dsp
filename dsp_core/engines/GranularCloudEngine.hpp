@@ -7,7 +7,7 @@
 #include <cstdio>
 #include "../SynthEngine.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
@@ -223,6 +223,9 @@ public:
         cloud_decay_q15_ = 32752 + MulQ15(dec_norm, 15);
     }
 
+#if defined(CITADEL_SYNTH_FASTCODE)
+    __attribute__((section(".fastcode.granular"))) __attribute__((noinline))
+#endif
     int32_t Process() override
     {
         if (gate_)
@@ -597,4 +600,4 @@ private:
     DcBlockerQ15 out_dc_{};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

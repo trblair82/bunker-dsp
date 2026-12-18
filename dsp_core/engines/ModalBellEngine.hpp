@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "../SynthEngine.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
@@ -86,6 +86,9 @@ public:
         bright_q15_ = static_cast<int32_t>(deep_params_[2] >> 1);
     }
 
+#if defined(CITADEL_SYNTH_FASTCODE)
+    __attribute__((section(".fastcode.modal_bell"))) __attribute__((noinline))
+#endif
     int32_t Process() override
     {
         int32_t sum = 0;
@@ -143,4 +146,4 @@ private:
     DcBlockerQ15 out_dc_{};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

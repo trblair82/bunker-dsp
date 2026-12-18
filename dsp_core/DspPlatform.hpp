@@ -11,7 +11,7 @@
 #define DSP_FASTCODE_ATTR
 #endif
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 static constexpr int32_t kQ15Max = 32767;
@@ -113,4 +113,4 @@ inline int32_t ApplyDriveQ15(int32_t x, uint16_t drive_u16)
     return SoftClipQ15(driven);
 }
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "DspPlatform.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 struct ParamDescriptor
@@ -36,7 +36,7 @@ struct EffectControls
 
 /**
  * @brief Hardware-agnostic fixed-point (Q15) Effect interface for RP2040, RP2350, VCV, and CLAP/VST3.
- * Uses 3 primary performance knobs + up to 4 deep parameters (for Citadel Studio / VST / Bench).
+ * Uses 3 primary performance knobs + up to 4 deep parameters (for Bunker / VST / Bench).
  */
 class Effect
 {
@@ -104,4 +104,4 @@ protected:
     DcBlockerQ15 out_dc_r_{};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp

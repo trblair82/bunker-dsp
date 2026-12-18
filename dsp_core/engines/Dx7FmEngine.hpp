@@ -7,7 +7,7 @@
 #include <cstdio>
 #include "../SynthEngine.hpp"
 
-namespace citadel_dsp
+namespace bunker_dsp
 {
 
 /**
@@ -195,4 +195,4 @@ private:
     DcBlockerQ15 out_dc_{};
 };
 
-} // namespace citadel_dsp
+} // namespace bunker_dsp
